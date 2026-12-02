@@ -1,0 +1,33 @@
+*.iml
+.DS_Store
+**/.gradle/
+**/.kotlin/
+**/build/
+**/target/
+**/.idea/
+**/.externalNativeBuild/
+**/.cxx/
+**/local.properties
+**/captures/
+*.idsig
+
+# Private signing material stays outside version control
+*.p12
+*.jks
+*.keystore
+**/keystore.properties
+**/signing.properties
+
+# Generated native libraries and distribution packages
+**/jniLibs/**/*.so
+*.apk
+*.aab
+*.apks
+*.apkm
+*.zip
+*.log
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc

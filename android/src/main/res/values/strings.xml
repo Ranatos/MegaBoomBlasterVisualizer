@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Mega Boom Blaster Visualizer</string>
+    <string name="default_title" translatable="false">MEGA BOOM BLASTER</string>
+    <string name="default_caption" translatable="false">SERIOUS SUBWOOFER</string>
+    <string name="unit_db" translatable="false">" dB"</string>
+    <string name="unit_percent" translatable="false">" %"</string>
+    <string name="unit_ms" translatable="false">" ms"</string>
+    <string name="unit_hz" translatable="false">" Hz"</string>
+    <string name="unit_factor" translatable="false">×</string>
+    <string name="aa_msaa" translatable="false">%1$d× MSAA</string>
+    <string name="aa_fxaa" translatable="false">FXAA</string>
+    <string name="renderer_info" translatable="false">%1$s · %2$s</string>
+    <string name="menu_description">Visualizer settings</string>
+    <string name="permission_denied">Without audio permission, Live remains silent. Demo can be selected in settings.</string>
+    <string name="settings_title">%1$s · Settings</string>
+    <string name="setting_value">%1$s: %2$s%3$s</string>
+    <string name="audio_source">Audio source</string>
+    <string name="source_live">Live · system audio</string>
+    <string name="source_demo">Demo · synthetic test signal</string>
+    <string name="sensitivity">Sensitivity</string>
+    <string name="band_balance">Band balance</string>
+    <string name="balance_help" formatted="false">Sensitivity changes only the display level. Band balance raises weak frequency bands and reduces strong ones; 0% preserves the original distribution.</string>
+    <string name="band_layout">Band layout</string>
+    <string name="smoothing">Smoothing</string>
+    <string name="attack">Custom attack</string>
+    <string name="release">Custom release</string>
+    <string name="lower_display">Lower display</string>
+    <string name="bass_from">Bass range from</string>
+    <string name="bass_to">Bass range to</string>
+    <string name="bass_gain">Bass gain</string>
+    <string name="kick_threshold">Kick threshold · higher = fewer triggers</string>
+    <string name="kick_decay">Kick decay</string>
+    <string name="ring_speed">Visual oscillation speed</string>
+    <string name="depth_weight">Give deeper bass more weight</string>
+    <string name="frame_rate">Frame rate</string>
+    <string name="antialiasing">Antialiasing · automatic (MSAA / FXAA)</string>
+    <string name="volume_display">Volume display</string>
+    <string name="upper_caption">Upper caption</string>
+    <string name="lower_caption">Lower caption</string>
+    <string name="live_help">Live stays still without a signal. Kick mode draws a bass-triggered oscillation; waveform mode shows the actual samples.</string>
+    <string name="settings_details">%1$s\n\n%2$s\n%3$s</string>
+    <string name="apply">Apply</string>
+    <string name="cancel">Cancel</string>
+    <string name="audio_no_signal">Live · no signal</string>
+    <string name="audio_permission_required">Live · audio permission required</string>
+    <string name="audio_waiting">Live · waiting for audio</string>
+    <string name="audio_live">Live</string>
+    <string name="aa_off">Antialiasing off</string>
+    <string name="aa_unavailable">Antialiasing unavailable</string>
+    <string-array name="audio_source_options">
+        <item>@string/source_live</item>
+        <item>@string/source_demo</item>
+    </string-array>
+    <string-array name="layout_options">
+        <item>12 independent bands</item>
+        <item>6 mirrored · bass in the center</item>
+        <item>6 mirrored · bass outside</item>
+    </string-array>
+    <string-array name="smoothing_options">
+        <item>Fast attack · soft release (20 / 160 ms)</item>
+        <item>Strong smoothing (50 / 300 ms)</item>
+        <item>Custom times</item>
+        <item>Off · direct audio values</item>
+    </string-array>
+    <string-array name="lower_options">
+        <item>Bass kick · triggered oscillation</item>
+        <item>Bass envelope · smooth movement</item>
+        <item>Actual audio waveform</item>
+    </string-array>
+    <string-array name="frame_rate_options">
+        <item>60 FPS · target</item>
+        <item>30 FPS · power saving</item>
+    </string-array>
+    <string-array name="volume_options">
+        <item>Native media volume step</item>
+        <item>Percentage (0–100)</item>
+        <item>Scale 0–30</item>
+    </string-array>
+</resources>

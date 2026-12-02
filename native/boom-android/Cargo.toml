@@ -1,0 +1,22 @@
+[package]
+name = "boom-android"
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+name = "boom"
+crate-type = ["cdylib"]
+
+[dependencies]
+boom-core = { path = "../boom-core" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni-sys = "=0.3.0"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"

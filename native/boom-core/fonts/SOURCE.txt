@@ -1,0 +1,6 @@
+Tomorrow SemiBold
+Copyright 2019 The Tomorrow Project Authors
+https://github.com/MonicaRizzolli/Tomorrow
+Source: https://github.com/google/fonts/tree/main/ofl/tomorrow
+Original outlines and metrics are converted to triangles by generate-font.py.
+The full font is unchanged; SIL Open Font License 1.1 is included in OFL.txt.

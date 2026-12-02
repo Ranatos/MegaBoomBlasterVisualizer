@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_description">Visualizer-Einstellungen</string>
+    <string name="permission_denied">Ohne Audiofreigabe bleibt Live still. Demo ist separat in den Einstellungen wählbar.</string>
+    <string name="settings_title">%1$s · Einstellungen</string>
+    <string name="setting_value">%1$s: %2$s%3$s</string>
+    <string name="audio_source">Audioquelle</string>
+    <string name="source_live">Live · Systemaudio</string>
+    <string name="source_demo">Demo · synthetisches Testsignal</string>
+    <string name="sensitivity">Empfindlichkeit</string>
+    <string name="band_balance">Band-Ausgleich</string>
+    <string name="balance_help" formatted="false">Empfindlichkeit verändert nur den Ausschlag. Band-Ausgleich hebt schwache Frequenzbänder an und bremst starke; 0 % lässt die Verteilung unverändert.</string>
+    <string name="band_layout">Balkenanordnung</string>
+    <string name="smoothing">Glättung</string>
+    <string name="attack">Eigener Anstieg</string>
+    <string name="release">Eigener Rücklauf</string>
+    <string name="lower_display">Untere Anzeige</string>
+    <string name="bass_from">Bassbereich ab</string>
+    <string name="bass_to">Bassbereich bis</string>
+    <string name="bass_gain">Bassverstärkung</string>
+    <string name="kick_threshold">Kick-Schwelle · höher = weniger Auslöser</string>
+    <string name="kick_decay">Nachschwingen des Kick-Impulses</string>
+    <string name="ring_speed">Sichtbares Schwingungstempo</string>
+    <string name="depth_weight">Tiefere Bassanteile stärker gewichten</string>
+    <string name="frame_rate">Bildrate</string>
+    <string name="antialiasing">Kantenglättung · automatisch (MSAA / FXAA)</string>
+    <string name="volume_display">Lautstärkeanzeige</string>
+    <string name="upper_caption">Oberer Schriftzug</string>
+    <string name="lower_caption">Unterer Schriftzug</string>
+    <string name="live_help">Live bleibt ohne Signal still. Der Kick-Modus zeichnet einen durch Bass ausgelösten Impuls; die Wellenform zeigt die echten Samples.</string>
+    <string name="settings_details">%1$s\n\n%2$s\n%3$s</string>
+    <string name="apply">Übernehmen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="audio_no_signal">Live · kein Signal</string>
+    <string name="audio_permission_required">Live · Audiofreigabe fehlt</string>
+    <string name="audio_waiting">Live · warte auf Audio</string>
+    <string name="audio_live">Live</string>
+    <string name="aa_off">Kantenglättung aus</string>
+    <string name="aa_unavailable">Kantenglättung nicht verfügbar</string>
+    <string-array name="audio_source_options">
+        <item>@string/source_live</item>
+        <item>@string/source_demo</item>
+    </string-array>
+    <string-array name="layout_options">
+        <item>12 unabhängige Bänder</item>
+        <item>6 gespiegelt · Bass mittig</item>
+        <item>6 gespiegelt · Bass außen</item>
+    </string-array>
+    <string-array name="smoothing_options">
+        <item>Schnell hoch · weich zurück (20 / 160 ms)</item>
+        <item>Stark geglättet (50 / 300 ms)</item>
+        <item>Benutzerdefinierte Zeiten</item>
+        <item>Aus · direkte Audiowerte</item>
+    </string-array>
+    <string-array name="lower_options">
+        <item>Basskick · ausgelöster Schwingungsimpuls</item>
+        <item>Basshüllkurve · ruhiger Ausschlag</item>
+        <item>Echte Audiowellenform</item>
+    </string-array>
+    <string-array name="frame_rate_options">
+        <item>60 FPS · Ziel</item>
+        <item>30 FPS · sparsamer</item>
+    </string-array>
+    <string-array name="volume_options">
+        <item>Nativer Medienlautstärkeschritt</item>
+        <item>Prozent (0–100)</item>
+        <item>Skala 0–30</item>
+    </string-array>
+</resources>
