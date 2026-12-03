@@ -14,6 +14,9 @@
     <string name="smoothing">Glättung</string>
     <string name="attack">Eigener Anstieg</string>
     <string name="release">Eigener Rücklauf</string>
+    <string name="master_display">Äußere Master-Anzeigen</string>
+    <string name="master_help" formatted="false">Gesamtpegel aus den bearbeiteten Bandenergien. Nutzt die globale Glättung; die Markierung hält den höchsten vom Master selbst erreichten Ausschlag. Empfindlichkeit und Band-Ausgleich wirken auch hier. Master-Pegel verändert nur die äußeren Anzeigen; die Darstellung ist relativ, keine dBFS-Messung.</string>
+    <string name="master_gain">Master-Pegel</string>
     <string name="lower_display">Untere Anzeige</string>
     <string name="bass_from">Bassbereich ab</string>
     <string name="bass_to">Bassbereich bis</string>

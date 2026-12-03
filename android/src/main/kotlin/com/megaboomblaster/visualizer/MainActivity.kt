@@ -120,6 +120,9 @@ class MainActivity:Activity(){
         choice(R.string.smoothing,R.array.smoothing_options,config[1].toInt()){pending[1]=it.toFloat()}
         slider(R.string.attack,2,5,100,unit=R.string.unit_ms)
         slider(R.string.release,3,20,500,unit=R.string.unit_ms)
+        label(getString(R.string.master_display))
+        label(getString(R.string.master_help))
+        slider(R.string.master_gain,18,-12,12,unit=R.string.unit_db)
         choice(R.string.lower_display,R.array.lower_options,config[4].toInt()){pending[4]=it.toFloat()}
         slider(R.string.bass_from,5,20,150,unit=R.string.unit_hz)
         slider(R.string.bass_to,6,80,300,unit=R.string.unit_hz)

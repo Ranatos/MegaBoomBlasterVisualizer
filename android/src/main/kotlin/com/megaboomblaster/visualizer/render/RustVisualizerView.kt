@@ -46,7 +46,7 @@ class RustVisualizerView(context:Context,private val feed:LiveAudioFeed,private 
     private inner class Adapter:Renderer{
         private var handle=RustBridge.create()
         private val vertices=RustBridge.buffer(handle).order(ByteOrder.nativeOrder()).asFloatBuffer()
-        private val packet=FloatArray(1110)
+        private val packet=FloatArray(FRAME_PACKET_LEN)
         private val fps=FrameClock()
         private val audio=context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
         private var lastTitle="";private var lastCaption=""
@@ -200,9 +200,11 @@ class RustVisualizerView(context:Context,private val feed:LiveAudioFeed,private 
     }
     companion object {
         // Fixed framing of the existing design. Uniform fitting, no responsive reflow.
+        // 1092 audio values + 19 settings; must match boom_core::FRAME_PACKET_LEN.
+        private const val FRAME_PACKET_LEN=1111
         private const val FRAME_LEFT=72f
         private const val FRAME_TOP=58f
         private const val FRAME_WIDTH=1108f
         private const val FRAME_HEIGHT=624f
-        fun defaultConfig()=floatArrayOf(2f,0f,20f,160f,0f,35f,160f,1.8f,1.5f,250f,0f,4f,0f,0f,15f,2f,0f,0f)}
+        fun defaultConfig()=floatArrayOf(2f,0f,20f,160f,0f,35f,160f,1.8f,1.5f,250f,0f,4f,0f,0f,15f,2f,0f,0f,0f)}
 }

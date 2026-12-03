@@ -25,6 +25,9 @@
     <string name="smoothing">Smoothing</string>
     <string name="attack">Custom attack</string>
     <string name="release">Custom release</string>
+    <string name="master_display">Outer master meters</string>
+    <string name="master_help" formatted="false">Overall level from the processed band energies. Uses the global smoothing; the marker holds the highest level reached by the master itself. Sensitivity and band balance also affect the master. Master level adjusts only the outer meters; this is a relative display, not a dBFS measurement.</string>
+    <string name="master_gain">Master level</string>
     <string name="lower_display">Lower display</string>
     <string name="bass_from">Bass range from</string>
     <string name="bass_to">Bass range to</string>

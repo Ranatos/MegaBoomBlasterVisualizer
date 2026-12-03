@@ -26,6 +26,16 @@ pub fn band_level(raw: f32, gain: f32, balance: f32) -> f32 {
     let gate = gate * gate * (3. - 2. * gate);
     (10f32.powf(compressed / 20.) * (1. - amount + amount * gate)).clamp(0., 1.)
 }
+// Shared logarithmic display transfer. Its inverse lets the virtual band gain be
+// applied to preserved linear FFT energy, rather than averaging logarithmic heights.
+pub const FFT_REFERENCE: f32 = 65.68633; // exp(4.2) - 1
+pub fn display_level(amplitude: f32) -> f32 {
+    ((amplitude.max(0.) * FFT_REFERENCE).ln_1p() / 4.2).clamp(0., 1.)
+}
+pub fn display_amplitude(level: f32) -> f32 {
+    (level.clamp(0., 1.) * 4.2).exp_m1() / FFT_REFERENCE
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

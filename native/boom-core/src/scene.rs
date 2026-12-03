@@ -137,6 +137,16 @@ impl Scene {
                     self.side(right, row, WHITE, coverage);
                 }
             }
+            // One floating LED row above the body; no permanent background track.
+            let peak = (e.meter_peak * 25. - 1.).clamp(0., 24.);
+            if e.meter_peak > 0.001 && peak > e.meter * 25. + 0.7 {
+                let row = peak as usize;
+                let fraction = peak - row as f32;
+                self.side(right, row, WHITE, 1. - fraction);
+                if row < 24 && fraction > 0.001 {
+                    self.side(right, row + 1, WHITE, fraction);
+                }
+            }
         }
         for i in 0..11 {
             let x = 360. + i as f32 * 56.;
@@ -299,6 +309,31 @@ fn curved_band(offset: f32, width: f32, bottom: f32, top: f32) -> [[f32; 2]; 4] 
 }
 #[cfg(test)]
 mod geometry_tests {
+    #[test]
+    fn master_peak_is_one_floating_row_and_silence_has_no_side_track() {
+        let mut scene = super::Scene::new();
+        let mut engine = crate::Engine::default();
+        let settings = crate::Settings::default();
+        let side_white = |buffer: &[f32]| {
+            buffer
+                .chunks_exact(6)
+                .filter(|v| {
+                    v[0] >= 160.
+                        && v[0] <= 325.
+                        && v[1] >= 150.
+                        && v[1] <= 494.
+                        && v[2] == 185. / 255.
+                        && v[3] == 189. / 255.
+                        && v[4] == 198. / 255.
+                })
+                .count()
+        };
+        let n = scene.draw(&engine, &settings, 15) as usize;
+        assert_eq!(side_white(&scene.buffer[..n * 6]), 0);
+        engine.meter_peak = 1.;
+        let n = scene.draw(&engine, &settings, 15) as usize;
+        assert_eq!(side_white(&scene.buffer[..n * 6]), 18); // 3 LED cells, 2 triangles each.
+    }
     #[test]
     fn curved_strip_has_horizontal_caps() {
         for row in 0..6 {
