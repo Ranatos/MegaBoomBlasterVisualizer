@@ -1,5 +1,5 @@
 //! Portable audio/display engine. Android/JNI lives in boom-android, not in this crate.
-use std::f32::consts::PI;
+mod bass;
 mod dynamics;
 mod font;
 pub mod scene;
@@ -51,7 +51,6 @@ pub struct AudioFrame {
     pub magnitudes: [f32; 512],
     /// Linear FFT amplitudes before display compression/limiting; same bin layout.
     pub linear_magnitudes: [f32; 512],
-    pub wave: [f32; 64],
     pub bin_hz: f32,
 }
 impl Default for AudioFrame {
@@ -59,7 +58,6 @@ impl Default for AudioFrame {
         Self {
             magnitudes: [0.; 512],
             linear_magnitudes: [0.; 512],
-            wave: [0.; 64],
             bin_hz: 44100. / 1024.,
         }
     }
@@ -75,13 +73,7 @@ pub struct Engine {
     bands: [f32; 12],
     held: [f32; 12],
     holds: [f32; 12],
-    average: f32,
-    previous: f32,
-    bass_envelope: f32,
-    amplitude: f32,
-    phase: f32,
-    cooldown: f32,
-    frequency: f32,
+    bass: bass::BassMotion,
     master_held: f32,
     master_hold: f32,
 }
@@ -97,13 +89,7 @@ impl Default for Engine {
             bands: [0.; 12],
             held: [0.; 12],
             holds: [0.; 12],
-            average: 0.,
-            previous: 0.,
-            bass_envelope: 0.,
-            amplitude: 0.,
-            phase: 0.,
-            cooldown: 0.,
-            frequency: 80.,
+            bass: bass::BassMotion::default(),
             master_held: 0.,
             master_hold: 0.,
         }
@@ -236,77 +222,9 @@ impl Engine {
             self.levels[i] = self.bands[j];
             self.peaks[i] = self.held[j];
         }
-        let mut energy = 0.;
-        let mut weighted = 0.;
-        let mut count = 0;
-        for k in 1..512 {
-            let hz = k as f32 * a.bin_hz;
-            if hz >= s.low_hz && hz <= s.high_hz {
-                let power = a.magnitudes[k].powi(2);
-                energy += power;
-                weighted += power * hz;
-                count += 1;
-            }
-        }
-        let bass = if count > 0 {
-            (energy / count as f32).sqrt()
-        } else {
-            0.
-        };
-        let bass = bass * visual_gain;
-        self.cooldown = (self.cooldown - dt).max(0.);
-        if bass > 0.035
-            && bass > self.average * s.trigger_ratio + 0.015
-            && bass > self.previous + 0.012
-            && self.cooldown == 0.
-        {
-            self.frequency = if energy > 0. { weighted / energy } else { 80. };
-            let depth = if s.depth_weight {
-                (80. / self.frequency.max(30.)).sqrt().clamp(0.65, 1.6)
-            } else {
-                1.
-            };
-            self.amplitude = self.amplitude.max((bass * s.gain * depth).clamp(0., 1.));
-            self.phase = 0.;
-            self.cooldown = 0.1;
-            self.kicks += 1;
-        }
-        self.average = follow(self.average, bass, dt, 0.25);
-        self.previous = bass;
-        let target = (bass * s.gain).clamp(0., 1.);
-        self.bass_envelope = follow(
-            self.bass_envelope,
-            target,
-            dt,
-            if target > self.bass_envelope {
-                0.015
-            } else {
-                0.12
-            },
-        );
-        self.amplitude *= (-dt / s.ring_decay.max(0.02)).exp();
-        if self.amplitude < 0.002 {
-            self.amplitude = 0.;
-        }
-        self.phase = (self.phase + 2. * PI * s.ring_hz * dt) % (2. * PI);
-        for i in 0..11 {
-            let x = i as f32 / 10.;
-            self.dots[i] = match s.lower_mode {
-                1 => self.bass_envelope * (PI * x).sin(),
-                2 => {
-                    let start = i * 64 / 11;
-                    let end = (i + 1) * 64 / 11;
-                    (a.wave[start..end].iter().sum::<f32>() / (end - start) as f32
-                        * s.gain
-                        * visual_gain)
-                        .clamp(-1., 1.)
-                }
-                _ => {
-                    self.amplitude
-                        * (x * 2. * PI * (0.9 + self.frequency / 220.) - self.phase).sin()
-                }
-            };
-        }
+        self.bass.step(a, s, dt);
+        self.dots = self.bass.dots;
+        self.kicks = self.bass.kicks;
     }
 }
 
@@ -359,7 +277,7 @@ pub unsafe extern "C" fn boom_frame(p: *mut std::ffi::c_void, packet: *const f32
         smoothing: c[1].clamp(0., 3.) as u8,
         attack: c[2] / 1000.,
         release: c[3] / 1000.,
-        lower_mode: c[4].clamp(0., 2.) as u8,
+        lower_mode: c[4].clamp(0., 1.) as u8,
         low_hz: c[5].max(20.),
         high_hz: c[6].max(c[5] + 20.),
         gain: c[7].clamp(0.1, 5.),
@@ -395,14 +313,10 @@ pub unsafe extern "C" fn boom_frame(p: *mut std::ffi::c_void, packet: *const f32
             st.audio.magnitudes[k] = (bass + lead + hat).clamp(0., 1.);
             st.audio.linear_magnitudes[k] = dynamics::display_amplitude(st.audio.magnitudes[k]);
         }
-        for i in 0..64 {
-            st.audio.wave[i] = (i as f32 / 64. * 4. * PI - st.time * 8.).sin() * kick * 0.6;
-        }
         st.last_sequence = -1.;
     } else if v[1091] <= 0. {
         st.audio.magnitudes.fill(0.);
         st.audio.linear_magnitudes.fill(0.);
-        st.audio.wave.fill(0.);
         st.last_sequence = -1.;
     } else {
         if v[1090] != st.last_sequence {
@@ -418,7 +332,6 @@ pub unsafe extern "C" fn boom_frame(p: *mut std::ffi::c_void, packet: *const f32
             }
             st.last_sequence = v[1090];
         }
-        st.audio.wave.copy_from_slice(&v[1024..1088]);
     }
     st.engine.step(&st.audio, &settings, dt);
     st.scene.draw(
@@ -479,7 +392,6 @@ mod tests {
         let mut audio = AudioFrame::default();
         audio.magnitudes.fill(0.1);
         sync_linear(&mut audio);
-        audio.wave.fill(0.05);
         let mut normal = Engine::default();
         let mut boosted = Engine::default();
         let a = Settings {
@@ -502,11 +414,10 @@ mod tests {
         );
     }
     #[test]
-    fn balanced_master_follows_spectrum_instead_of_loud_waveform() {
+    fn balanced_master_follows_processed_spectrum() {
         let mut audio = AudioFrame::default();
         audio.magnitudes.fill(0.9);
         sync_linear(&mut audio);
-        audio.wave.fill(0.95); // Previously pinned the waveform-based master at 1.
         let settings = Settings {
             smoothing: 3,
             ..Settings::default()
@@ -530,7 +441,7 @@ mod tests {
         for _ in 0..120 {
             balanced_engine.step(&audio, &balanced, 1. / 60.);
         }
-        assert!(balanced_engine.meter < peak - 0.2); // Dynamics survive a loud waveform.
+        assert!(balanced_engine.meter < peak - 0.2); // Dynamics remain responsive with band balance.
         audio.magnitudes.fill(0.);
         sync_linear(&mut audio);
         for _ in 0..240 {
@@ -840,6 +751,7 @@ mod tests {
         let mut a = AudioFrame::default();
         a.magnitudes[1] = 0.9;
         a.magnitudes[2] = 0.7;
+        sync_linear(&mut a);
         e.step(&a, &Settings::default(), 1. / 60.);
         assert_eq!(e.kicks, 1);
         assert!(e.dots.iter().any(|v| v.abs() > 0.05));

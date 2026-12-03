@@ -29,6 +29,8 @@ class MainActivity:Activity(){
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         for(i in config.indices)config[i]=prefs.getFloat("value_$i",config[i])
+        // Migrate the removed waveform choice to the continuous bass sine mode.
+        config[4]=config[4].toInt().coerceIn(0,1).toFloat()
         feed=LiveAudioFeed(this)
         val root=FrameLayout(this).apply{setBackgroundColor(Color.BLACK)}
         display=RustVisualizerView(this,feed,prefs.getBoolean("edge_aa",true))

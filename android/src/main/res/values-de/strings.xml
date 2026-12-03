@@ -21,7 +21,7 @@
     <string name="bass_from">Bassbereich ab</string>
     <string name="bass_to">Bassbereich bis</string>
     <string name="bass_gain">Bassverstärkung</string>
-    <string name="kick_threshold">Kick-Schwelle · höher = weniger Auslöser</string>
+    <string name="kick_threshold">Basseinsatz-Schwelle · höher = weniger Auslöser</string>
     <string name="kick_decay">Nachschwingen des Kick-Impulses</string>
     <string name="ring_speed">Sichtbares Schwingungstempo</string>
     <string name="depth_weight">Tiefere Bassanteile stärker gewichten</string>
@@ -30,7 +30,7 @@
     <string name="volume_display">Lautstärkeanzeige</string>
     <string name="upper_caption">Oberer Schriftzug</string>
     <string name="lower_caption">Unterer Schriftzug</string>
-    <string name="live_help">Live bleibt ohne Signal still. Der Kick-Modus zeichnet einen durch Bass ausgelösten Impuls; die Wellenform zeigt die echten Samples.</string>
+    <string name="live_help">Live bleibt ohne Signal still. Der Kick-Modus startet bei einem neuen Basseinsatz eine gedämpfte Sinuswelle; die Basshüllkurve bewegt eine Sinuswelle mit bassabhängiger Amplitude. Der Bassbereich bestimmt für beide Modi die auslösenden Frequenzen.</string>
     <string name="settings_details">%1$s\n\n%2$s\n%3$s</string>
     <string name="apply">Übernehmen</string>
     <string name="cancel">Abbrechen</string>
@@ -57,8 +57,7 @@
     </string-array>
     <string-array name="lower_options">
         <item>Basskick · ausgelöster Schwingungsimpuls</item>
-        <item>Basshüllkurve · ruhiger Ausschlag</item>
-        <item>Echte Audiowellenform</item>
+        <item>Basshüllkurve · fließende Sinuswelle</item>
     </string-array>
     <string-array name="frame_rate_options">
         <item>60 FPS · Ziel</item>

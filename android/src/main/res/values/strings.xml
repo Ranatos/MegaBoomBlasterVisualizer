@@ -32,7 +32,7 @@
     <string name="bass_from">Bass range from</string>
     <string name="bass_to">Bass range to</string>
     <string name="bass_gain">Bass gain</string>
-    <string name="kick_threshold">Kick threshold · higher = fewer triggers</string>
+    <string name="kick_threshold">Bass onset threshold · higher = fewer triggers</string>
     <string name="kick_decay">Kick decay</string>
     <string name="ring_speed">Visual oscillation speed</string>
     <string name="depth_weight">Give deeper bass more weight</string>
@@ -41,7 +41,7 @@
     <string name="volume_display">Volume display</string>
     <string name="upper_caption">Upper caption</string>
     <string name="lower_caption">Lower caption</string>
-    <string name="live_help">Live stays still without a signal. Kick mode draws a bass-triggered oscillation; waveform mode shows the actual samples.</string>
+    <string name="live_help">Live stays still without a signal. Kick mode starts a damped sine at a new bass onset; bass envelope mode continuously moves a sine whose amplitude follows the bass. The bass range selects which frequencies drive both modes.</string>
     <string name="settings_details">%1$s\n\n%2$s\n%3$s</string>
     <string name="apply">Apply</string>
     <string name="cancel">Cancel</string>
@@ -68,8 +68,7 @@
     </string-array>
     <string-array name="lower_options">
         <item>Bass kick · triggered oscillation</item>
-        <item>Bass envelope · smooth movement</item>
-        <item>Actual audio waveform</item>
+        <item>Bass envelope · flowing sine</item>
     </string-array>
     <string-array name="frame_rate_options">
         <item>60 FPS · target</item>

@@ -45,10 +45,8 @@ class LiveAudioFeed(private val context: Context) {
             v.captureSize=size;v.scalingMode=Visualizer.SCALING_MODE_AS_PLAYED
             synchronized(lock){data.fill(0f);data[1089]=size.toFloat();data[1088]=44100f;lastFft=0}
             v.setDataCaptureListener(object:Visualizer.OnDataCaptureListener {
-                override fun onWaveFormDataCapture(v:Visualizer?,wave:ByteArray?,rate:Int){
-                    if(wave==null)return
-                    synchronized(lock){for(i in 0..63)data[1024+i]=((wave[i*wave.size/64].toInt() and 255)-128)/128f}
-                }
+                // Waveform capture is disabled; the lower display uses bass FFT energy.
+                override fun onWaveFormDataCapture(v:Visualizer?,wave:ByteArray?,rate:Int){}
                 override fun onFftDataCapture(v:Visualizer?,fft:ByteArray?,rate:Int){
                     if(fft==null)return
                     synchronized(lock){
@@ -57,7 +55,7 @@ class LiveAudioFeed(private val context: Context) {
                         lastFft=System.nanoTime();data[1091]=1f
                     }
                 }
-            },Visualizer.getMaxCaptureRate(),true,true)
+            },Visualizer.getMaxCaptureRate(),false,true)
             v.enabled=true;labelId=R.string.audio_live;return true
         }catch(_:RuntimeException){effect?.release();effect=null;return false}
     }
