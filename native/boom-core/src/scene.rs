@@ -122,7 +122,7 @@ impl Scene {
             if cap > value + 0.7 {
                 let row = cap as usize;
                 let f = cap - row as f32;
-                let c = if row > 18 { 0xa3231e } else { 0x8c8a28 };
+                let c = color(row);
                 self.cell(x, row, c, 1. - f);
                 if row < 24 {
                     self.cell(x, row + 1, c, f);
@@ -261,17 +261,15 @@ fn point(x: f32, t: f32) -> [f32; 2] {
     [640. + (x - 640.) * (1. - 0.25 * t), 493. - t * 340.]
 }
 fn color(row: usize) -> u32 {
-    let p = [
-        0x2553bd, 0x1b72c7, 0x20ad19, 0x3bb818, 0x58b818, 0x6ab918, 0x86bc19, 0xa2b821, 0xc3af21,
-        0xbfa01a, 0xbc7c13, 0xbc4b13, 0xbc2b19,
+    // Earlier green/yellow/orange transitions and a wider red zone, like the intro.
+    // Bottom to top: 1 blue, 8 green/lime, 4 yellow/amber, 4 orange, 8 red rows.
+    // Bright, saturated LED cores; no additional glow/render pass.
+    const PALETTE: [u32; 25] = [
+        0x1e5cec, 0x1ad810, 0x3de60e, 0x64e60e, 0x7de70e, 0x91ea0f, 0xa2eb0f, 0xb5e814, 0xc8e619,
+        0xe0e01b, 0xf0d518, 0xefc510, 0xebb00b, 0xeb9507, 0xeb7a07, 0xeb6007, 0xeb490a, 0xeb350c,
+        0xeb270f, 0xeb1f11, 0xeb1914, 0xe71717, 0xe2141a, 0xdc121c, 0xd4101e,
     ];
-    p[if row == 0 {
-        0
-    } else if row < 3 {
-        2
-    } else {
-        (2 + (row - 1) / 2).min(12)
-    }]
+    PALETTE[row.min(PALETTE.len() - 1)]
 }
 
 fn curved_band(offset: f32, width: f32, bottom: f32, top: f32) -> [[f32; 2]; 4] {
